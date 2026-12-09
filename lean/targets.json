@@ -24,6 +24,30 @@
           "value": "刻面是仿射余维为一的面。这个猜想给出一条在任意参与方数下都能切出惰性二因果多面体刻面的不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 both singleton first groups are available and the inequality is LGYNI. At n below two no nonempty proper first group can exist. The sum excludes both the empty and full support.",
+        "correspondence": {
+          "conclusion": "For every such N, J₁ is nonnegative on the lazy two-causal polytope, and the dimension of the J₁ = 0 face is one less than the affine dimension of the polytope.",
+          "correspondence": "Laziness identifies each marginal term of Eq. (10) with p(K,K), and the full term with p(U,U). Lean vectorSpan and Module.finrank realize the affine dimensions of the two nonempty sets.",
+          "definitions": "Definition 2, Eq. (3), Theorem 4 and the deterministic description identify the hull of strategies with a nonempty proper first group. Section 3 supplies the binary lazy rule.",
+          "hypotheses": "The party count is a natural number at least two. Inputs and outputs are binary, and output one requires input one at that party. The first group sees only its own inputs.",
+          "reviewer": "site-review-rRD0ArWJfYNX2InuhftyWtTfQFW-zALU1bYd1bNNa4E",
+          "scope": "Equation (10) and its lazy facet conjecture are the target. Footnote 6 discusses general validity and scenario-dependent facet status, and Eq. (12) concerns a different inequality.",
+          "source_statement": "The conjecture is the tightness of Eq. (10) for every N in the lazy scenario, stated on p. 7. The valid bound in Eq. (10) is included as a separate conjunct."
+        },
+        "dependencies": "The source correspondence uses Definition 2 and Theorem 4, the lazy convention of §3, and Eq. (10) with Appendix A.1. The Lean target imports Mathlib. The proof citation uses the fixed TrureTuring declaration.",
+        "domains": "Lean Finset (Fin n) represents supports of binary strings on n parties. Tables are real functions of an input support and an output support. Both dimensions are relative to the ambient real table space through vectorSpan.",
+        "evidence": {
+          "audit_sha256": "b01587a31e2f94ffc313e3eee921a6ed2255a104d7b680302b2cb68c9893da44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44fd92817e7cf9f4b459b3ec090e3aaf97f1982b7f659fef83d48c5f5715fbc9"
+        },
+        "nonvacuity": "At every admitted n a singleton first group and the constant-empty response give a point of the equality face. The identity response has positive J₁, so the equality face is proper.",
+        "preparer": "site-publication-587676cfaf9c22ecbbdb6ff86d7c0c7cdd728743",
+        "reviewer": "site-review-rRD0ArWJfYNX2InuhftyWtTfQFW-zALU1bYd1bNNa4E",
+        "source_sha256": "5ea4c96944bbde055c1475ef303834e8f0de52c65e2689dfe914cc50a986b96e",
+        "target_digest": "46d77c4dae25a23f6ba702392ca24d1cf1644b28243a37039c68fa91e8046068"
+      },
       "source": {
         "authors": [
           "Alastair A. Abbott",
@@ -37,7 +61,7 @@
         "revision": "587676cfaf9c22ecbbdb6ff86d7c0c7cdd728743",
         "sha256": "5ea4c96944bbde055c1475ef303834e8f0de52c65e2689dfe914cc50a986b96e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46d77c4dae25a23f6ba702392ca24d1cf1644b28243a37039c68fa91e8046068"
     }
   }
