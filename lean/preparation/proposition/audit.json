@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bipartite case n = 2 is included. At n = 0 or n = 1 two nonempty complementary groups cannot be chosen.",
+      "clause": "party-count",
+      "conclusion": "The bound scopes both validity on the whole polytope and codimension one of its equality face.",
+      "definitions": "Fin n identifies parties with the integers from zero through n minus one. Finset (Fin n) identifies a binary string with its support.",
+      "dependencies": "Lean uses the natural number order and a finite party type. The support encoding is a bijection for binary strings.",
+      "hypotheses": "The sole size hypothesis is 2 ≤ n, the lower limit for the two nonempty groups in Definition 2.",
+      "nonvacuity": "For every n ≥ 2 the singleton containing the first party is a nonempty proper group, and the constant-zero response is admissible.",
+      "quantifiers": "Both conjuncts are quantified over every natural party count admitted by the same bound.",
+      "scope_and_credit": "Definition 2 and §3.3 of Abbott, Wechs, Costa and Branciard supply the party-count bound. Section 3 supplies the binary convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and full first groups are excluded. At two parties the two singleton choices give the two orders.",
+      "clause": "first-group",
+      "conclusion": "Each admitted generator has a group ordering with the first side k. The real convex hull permits mixtures across these orderings.",
+      "definitions": "The finite set k is the first group, and its complement in the full party set is the second group.",
+      "dependencies": "The generator combines membership of k with the support-map restrictions on f. Its existential witnesses are inside the convex hull.",
+      "hypotheses": "The first group must be nonempty and differ from univ, so both groups in the bipartition are nonempty.",
+      "nonvacuity": "At every admitted party count a singleton provides a group witness and the constant-empty support map provides a response.",
+      "quantifiers": "For each deterministic table the convex-hull generator has a witness k and f. The witnesses can vary from one generator to another.",
+      "scope_and_credit": "Definition 2 and Eq. (3) quantify over nonempty strict subsets. The deterministic discussion on p. 3 selects a single first group for each deterministic correlation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty input support forces empty output support. A full input support leaves both binary output values available at every coordinate.",
+      "clause": "laziness",
+      "conclusion": "Each deterministic table has zero entries for output supports outside its input support, and real convex combinations preserve these zeros.",
+      "definitions": "The input support t and output support f t contain the positions with bit one. Their inclusion is the coordinatewise lazy rule.",
+      "dependencies": "Binary support encoding makes the lazy rule and containment equivalent. The zeros it gives agree with the probability interpretation of Eq. (10).",
+      "hypotheses": "An input-zero coordinate has output zero. An input-one coordinate can have either binary output, subject to the first-group condition.",
+      "nonvacuity": "The constant-empty map and the identity map both satisfy support inclusion on every input.",
+      "quantifiers": "The inclusion holds for every input support, hence for every party coordinate of every deterministic response.",
+      "scope_and_credit": "The convention comes from the opening of §3 on p. 4 and is retained in the all-party discussion in §3.3 and footnote 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction includes the empty first-group input, in which case laziness forces empty first-group output.",
+      "clause": "first-group-independence",
+      "conclusion": "Equal first-group inputs force equal first-group outputs, which is exactly factorization of this output through restriction to k.",
+      "definitions": "Intersection with k restricts a support to the first group. Equality of those intersections is equality of first-group inputs.",
+      "dependencies": "In a deterministic response the first-group output is a function of its own inputs, so the conditional dependence on that output in Eq. (3) allows arbitrary full-input dependence on the second side.",
+      "hypotheses": "The implication assumes equality only on first-group inputs. The complement can use the full input in its deterministic response.",
+      "nonvacuity": "The constant-empty response satisfies independence for all k, and the identity response satisfies it by the input equality itself.",
+      "quantifiers": "Both input supports range independently over all finite subsets of the party set for each chosen k and f.",
+      "scope_and_credit": "The first-group direction and the allowed dependence of the remaining outputs are stated in the deterministic discussion after Theorem 4 on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty output support is a permitted output in every input row. The all-zero-input row has only the empty output with positive mass.",
+      "clause": "deterministic-hull",
+      "conclusion": "The hull equals the paper’s lazy two-causal polytope. A lazy mixture of nonnegative deterministic tables assigns positive weight only to generators that respect its forced zeros.",
+      "definitions": "The deterministicTable definition is a real conditional table whose entry is one exactly at the response output of the input row.",
+      "dependencies": "Use Definition 2, Eq. (3), and Theorem 4. First-group response factors give the deterministic characterization, and restricting to forced-zero coordinates passes to that convex hull.",
+      "hypotheses": "Each generator has both the lazy support restriction and the first-group condition. The convex hull takes real convex mixtures.",
+      "nonvacuity": "Every deterministic row has one entry equal to one, and the constant-empty generator gives a point of the hull for each admitted n.",
+      "quantifiers": "The indicator is indexed by every pair T and A. The generator set ranges over every admissible first group and response function.",
+      "scope_and_credit": "The convex polytope characterization is prior work of the paper authors. It describes the domain on which the conjecture concerns the equality face.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty group contributes no term and the full group occurs only in the subtraction. For n = 2 the positive sum has two singleton terms.",
+      "clause": "j1-coordinate-form",
+      "conclusion": "The paper’s Eq. (10) adds the proper nonempty subset terms and subtracts the single full-party term. Lean has the same ordering and signs.",
+      "definitions": "A diagonal entry p k k is the conditional mass of output support k at input support k. The term p univ univ is the full-input, full-output mass.",
+      "dependencies": "The replacement of a marginal event by a single conditional entry uses laziness on the polytope. Both formulas then give a linear functional on its coordinates.",
+      "hypotheses": "At input support k the lazy rule forces zero outputs outside k. The event that all parties in k output one therefore has exactly the output support k.",
+      "nonvacuity": "The constant-zero response makes the selected entries zero. On the identity response each selected diagonal entry is one, so the functional is nonconstant for n ≥ 2.",
+      "quantifiers": "The sum runs once over every nonempty proper subset of parties, independently of any first group used in forming p.",
+      "scope_and_credit": "Equation (10) on p. 6 supplies this functional. Footnote 6 extends validity beyond laziness and ties facetness to the input and output scenario.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same direction holds at n = 2. Equality at zero is allowed and occurs at the constant-zero strategy.",
+      "clause": "validity",
+      "conclusion": "The Lean order 0 ≤ jOne p is the direction J₁(p) ≥ 0 in the manuscript and Eq. (10).",
+      "definitions": "The predicate is the nonnegative half-space for the functional jOne defined from the diagonal entries in Eq. (10).",
+      "dependencies": "Appendix A.1 uses first-group independence to bound the full-input all-ones term by one term of the sum, and applies linearity to mixtures.",
+      "hypotheses": "Membership in the real convex hull supplies the two-causal and lazy restrictions. No facet assumption is used for this conjunct.",
+      "nonvacuity": "The hull is nonempty for all admitted n, and the zero response witnesses attainment of the stated bound.",
+      "quantifiers": "For each natural n ≥ 2 the inequality is asserted for all real conditional tables in the lazy two-causal convex hull.",
+      "scope_and_credit": "Abbott, Wechs, Costa and Branciard prove validity in Appendix A.1, Eq. (24). The fixed TrureTuring result includes that prior result together with the facet conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension is relative to the affine hull of C_N, which respects normalization and forbidden coordinates. The count starts at n = 2.",
+      "clause": "equality-face",
+      "conclusion": "Adding one on the face side states affine codimension one in C_N, which is the facet property asked in §3.3.",
+      "definitions": "The intersection with the zero level defines F_N. On the real vector space of finite tables, vectorSpan spans the pairwise differences and its finrank is affine dimension.",
+      "dependencies": "The table space is finite-dimensional since both indices are finite. The definition of vectorSpan realizes the direction space of an affine hull.",
+      "hypotheses": "The preceding validity conjunct makes the zero level supporting. All-zero output witnesses that the supporting level meets C_N.",
+      "nonvacuity": "The constant-zero response is an equality point. The identity response has a strictly positive value for n ≥ 2, so the face is proper.",
+      "quantifiers": "The dimension equality is required for every n ≥ 2, with the same n in the polytope and its equality face.",
+      "scope_and_credit": "Section 3.3 reports the LGYNI case at n = 2 and verifies n = 3 and n = 4. Abbott, Wechs, Costa and Branciard conjecture all n, and the fixed TrureTuring declaration proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44fd92817e7cf9f4b459b3ec090e3aaf97f1982b7f659fef83d48c5f5715fbc9",
+  "repository": "lean4human/L4H-20261209-174737-1C12-abbott-wechs-costa-branciard-lazy-two-causal-j-one-facet",
+  "reviewer_operation": "site-review-rRD0ArWJfYNX2InuhftyWtTfQFW-zALU1bYd1bNNa4E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for the domain and count, first-group choice, laziness, first-group independence, deterministic hull, Eq. (10) in lazy coordinates, validity and affine codimension one of the equality face. The first-group and hull definitions match Definition 2 and Theorem 4. Section 3 gives the lazy convention and §3.3 keeps that scenario for the facet question. Appendix A.1 proves validity and p. 7 conjectures the all-party facet property. Saturation and a positive value witness a proper supporting face. The quantified Lean conjunction thus covers the full frozen proposition.",
+  "source_digest": "5ea4c96944bbde055c1475ef303834e8f0de52c65e2689dfe914cc50a986b96e",
+  "target_id": "proposition"
+}
