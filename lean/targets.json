@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174737-1C12-abbott-wechs-costa-branciard-lazy-two-causal-j-one-facet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a natural number $N\\ge 2$, put $U=\\{0,\\ldots,N-1\\}$ and represent input and output bit strings by the sets of positions with bit $1$, namely $T,A\\subseteq U$. A deterministic lazy two-causal strategy chooses a nonempty proper first group $K\\subsetneq U$ and a response $f:2^U\\to 2^U$. For every input $T$, the output satisfies $f(T)\\subseteq T$. The first group's output depends only on its own input, so for all $T,S\\subseteq U$,\n$$\nT\\cap K=S\\cap K\\quad\\Longrightarrow\\quad f(T)\\cap K=f(S)\\cap K.\n$$\nThe complementary group's output may depend on all inputs. Write $P_f(T,A)=\\mathbf{1}_{\\{f(T)=A\\}}$ for the resulting conditional table and let $C_N$ be the real convex hull of all such tables, allowing every nonempty proper first group.\n\nAt input support $K$, every output outside $K$ is forced to be $0$, so the probability that all outputs in $K$ are $1$ is $p(K,K)$. In these coordinates Eq. (10) is $J_1(p)\\ge 0$, where\n$$\nJ_1(p)=\\sum_{\\varnothing\\ne K\\subsetneq U}p(K,K)-p(U,U).\n$$\nProve that for every $N\\ge 2$, all $p\\in C_N$ satisfy $J_1(p)\\ge 0$ and its equality face is a facet:\n$$\nF_N=\\{p\\in C_N:J_1(p)=0\\},\\qquad\n\\dim_{\\mathrm{aff}}F_N+1=\\dim_{\\mathrm{aff}}C_N.\n$$\nHere $\\dim_{\\mathrm{aff}}S=\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{p-q:p,q\\in S\\}$. The strategy that always outputs $0$ gives a point of $F_N$.",
+          "title": "Abbott–Wechs–Costa–Branciard’s facet conjecture for the lazy two-causal inequality J₁",
+          "value": "A facet is a face of affine codimension one. The conjecture identifies an inequality that cuts out such a face of the lazy two-causal polytope for every number of parties."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 2$ 为自然数，令 $U=\\{0,\\ldots,N-1\\}$，用取值为 $1$ 的位置集合 $T,A\\subseteq U$ 分别表示输入和输出。一个确定性的惰性二因果策略选定非空真子集 $K\\subsetneq U$ 作为先行动的组，并给出响应函数 $f:2^U\\to 2^U$。对每个输入 $T$，输出满足 $f(T)\\subseteq T$。先行动组的输出仅依赖该组的输入，即对所有 $T,S\\subseteq U$，\n$$\nT\\cap K=S\\cap K\\quad\\Longrightarrow\\quad f(T)\\cap K=f(S)\\cap K.\n$$\n另一组的输出可以依赖所有输入。记所得的条件概率表为 $P_f(T,A)=\\mathbf{1}_{\\{f(T)=A\\}}$。令 $C_N$ 为所有此类概率表的实凸包，其中允许每个非空真子集作为先行动组。\n\n当输入支集为 $K$ 时，$K$ 外各方的输出都只能是 $0$，所以 $K$ 中各方均输出 $1$ 的概率为 $p(K,K)$。在这些坐标下，公式 (10) 为 $J_1(p)\\ge 0$，其中\n$$\nJ_1(p)=\\sum_{\\varnothing\\ne K\\subsetneq U}p(K,K)-p(U,U).\n$$\n证明对每个 $N\\ge 2$，所有 $p\\in C_N$ 均满足 $J_1(p)\\ge 0$，且其等号面为刻面，即\n$$\nF_N=\\{p\\in C_N:J_1(p)=0\\},\\qquad\n\\dim_{\\mathrm{aff}}F_N+1=\\dim_{\\mathrm{aff}}C_N.\n$$\n这里 $\\dim_{\\mathrm{aff}}S=\\dim_{\\mathbb{R}}\\operatorname{span}_{\\mathbb{R}}\\{p-q:p,q\\in S\\}$。所有方始终输出 $0$ 的策略给出 $F_N$ 中的一个点。",
+          "title": "Abbott–Wechs–Costa–Branciard 关于惰性二因果不等式 J₁ 的刻面猜想",
+          "value": "刻面是仿射余维为一的面。这个猜想给出一条在任意参与方数下都能切出惰性二因果多面体刻面的不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alastair A. Abbott",
+          "Julian Wechs",
+          "Fabio Costa",
+          "Cyril Branciard"
+        ],
+        "locator": "arXiv:1708.07663v2, §3.3, Eq. (10) and footnote 6 on p. 6, and the first paragraph on p. 7, ending the conjecture with “true for all N”. In genuine_multi_noncausal.tex, Eq. (10) and the conjecture are at lines 333–344.",
+        "path": "README.md",
+        "prior_credit": "Abbott, Wechs, Costa and Branciard prove validity of Eq. (10) in Appendix A.1. They identify the case N = 2 with LGYNI and report facetness for N = 3 and N = 4. The fixed TrureTuring declaration cited above proves validity and facetness for every N ≥ 2 in the lazy binary scenario.",
+        "revision": "587676cfaf9c22ecbbdb6ff86d7c0c7cdd728743",
+        "sha256": "5ea4c96944bbde055c1475ef303834e8f0de52c65e2689dfe914cc50a986b96e"
+      },
+      "state": "preparing",
+      "target_digest": "46d77c4dae25a23f6ba702392ca24d1cf1644b28243a37039c68fa91e8046068"
+    }
+  }
 }
